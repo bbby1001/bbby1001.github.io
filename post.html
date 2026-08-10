@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakoLog — 48 Hours in Kyoto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100;0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,100;1,9..144,300;1,9..144,400;1,9..144,500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --life:        #E8621A;
+      --travel:      #6B4226;
+      --reflections: #002FA7;
+      --other:       #C8102E;
+      --black:       #111111;
+      --gray:        #888888;
+      --light:       #F0EDEA;
+      --white:       #FFFFFF;
+    }
+
+    body {
+      font-family: 'Fraunces', serif;
+      background: var(--white);
+      color: var(--black);
+      font-weight: 300;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .zh {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 300;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      padding: 60px 48px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-bottom: 1px solid #E4E4E4;
+    }
+
+    .masthead-logo {
+      display: block;
+      font-size: clamp(72px, 13vw, 152px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      text-align: center;
+      margin-bottom: 32px;
+      color: #111111;
+    }
+
+    .masthead-categories {
+      display: flex;
+      list-style: none;
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .masthead-categories li { flex: 1; }
+
+    .masthead-categories li a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      color: white;
+      transition: opacity 0.2s;
+    }
+    .masthead-categories li a:hover { opacity: 0.78; }
+
+    .masthead-categories li a .zh-tag {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 300;
+      font-size: 13px;
+    }
+
+    .masthead-categories li.life a        { background: var(--life); }
+    .masthead-categories li.travel a      { background: var(--travel); }
+    .masthead-categories li.reflections a { background: var(--reflections); }
+    .masthead-categories li.other a       { background: var(--other); }
+
+    /* ── POST HERO ── */
+    .post-hero {
+      width: 100%;
+      height: 55vh;
+      background: linear-gradient(160deg, #CFC8C0 0%, #A89F96 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    /* ── POST HEADER ── */
+    .post-header {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 32px 36px;
+      border-bottom: 1px solid #E4E4E4;
+    }
+
+    .post-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--travel);
+      margin-bottom: 20px;
+    }
+    .post-category .zh { font-size: 13px; }
+    .post-category::after {
+      content: '';
+      display: block;
+      width: 32px; height: 1px;
+      background: currentColor;
+    }
+
+    .post-title {
+      font-size: clamp(32px, 4.5vw, 60px);
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .post-subtitle {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--gray);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .post-subtitle .zh { font-size: 16px; }
+
+    .post-meta {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── POST BODY ── */
+    .post-body {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 32px 80px;
+    }
+
+    .post-body p {
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #222;
+      margin-bottom: 28px;
+    }
+    .post-body p .zh { font-size: 15px; color: #333; }
+
+    .post-body h2 {
+      font-size: 24px;
+      font-weight: 400;
+      font-style: normal;
+      color: var(--travel);
+      margin: 52px 0 18px;
+      letter-spacing: 0.01em;
+    }
+
+    .post-body .pullquote {
+      border-left: 2px solid var(--travel);
+      padding: 6px 0 6px 28px;
+      margin: 44px 0;
+      font-size: 22px;
+      font-weight: 300;
+      font-style: normal;
+      line-height: 1.45;
+      color: var(--black);
+    }
+
+    .post-body .photo-block {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--light);
+      margin: 44px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #BBB;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── BACK LINK ── */
+    .back-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 32px 32px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: var(--black); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #E4E4E4;
+    }
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 400;
+      font-style: italic;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 768px) {
+      .masthead { padding: 44px 20px 28px; }
+      .masthead-categories { gap: 8px; }
+      .masthead-categories li a { padding: 10px 10px; font-size: 11px; gap: 4px; }
+      .post-header, .post-body, .back-wrap { padding-left: 20px; padding-right: 20px; }
+      footer { padding: 28px 24px; flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <a href="index.html" class="masthead-logo">MakoLog</a>
+    <ul class="masthead-categories">
+      <li class="life"><a href="index.html#life"><span>Life</span><span class="zh-tag">生活</span></a></li>
+      <li class="travel"><a href="index.html#travel"><span>Travel</span><span class="zh-tag">旅行</span></a></li>
+      <li class="reflections"><a href="index.html#reflections"><span>Reflections</span><span class="zh-tag">感想</span></a></li>
+      <li class="other"><a href="index.html#other"><span>Other</span><span class="zh-tag">其他</span></a></li>
+    </ul>
+  </header>
+
+  <div class="post-hero">Your cover photo goes here</div>
+
+  <header class="post-header">
+    <div class="post-category">Travel <span class="zh">旅行</span></div>
+    <h1 class="post-title">48 Hours in Kyoto: What Nobody Tells You</h1>
+    <p class="post-subtitle">We went in with a spreadsheet. We left with something looser — a lesson in letting a city find you instead. <span class="zh">我们带着计划来，却学会了放下计划。</span></p>
+    <p class="post-meta">July 12, 2025 &nbsp;·&nbsp; Mako &nbsp;·&nbsp; 6 min read</p>
+  </header>
+
+  <article class="post-body">
+
+    <p>The first thing Kyoto teaches you is that you are moving too fast. We arrived on a Saturday — shinkansen from Tokyo, bags still smelling like the city we'd just left — and immediately tried to do everything. Fushimi Inari by 7am, Arashiyama by noon, somehow Gion in between. <span class="zh">我们把每一分钟都排满了。</span></p>
+
+    <p>What we didn't plan for was the light. Kyoto in early July has a particular morning quality — low, amber, the kind that makes ordinary stone walls look like they're remembering something. We kept stopping. We kept being late to our own itinerary.</p>
+
+    <div class="pullquote">There's a kind of travel where you see everything and remember nothing. Kyoto made us choose.</div>
+
+    <h2>What we actually did</h2>
+
+    <p>By mid-morning we'd quietly abandoned the spreadsheet. We wandered into a kissaten near Nishiki Market that wasn't on any list — dark wood, an old man reading a newspaper, coffee that tasted like it had been thought about. We stayed for an hour. <span class="zh">那一小时是整个旅程里最清醒的时刻。</span></p>
+
+    <div class="photo-block">Photo — Nishiki Market morning</div>
+
+    <p>The temples were beautiful. Of course they were. But what stayed with us wasn't the famous ones — it was a small garden we found by accident behind a residential street, completely empty, with a maple tree that had no business being that color in July.</p>
+
+    <h2>The food, always the food</h2>
+
+    <p>Dinner was kaiseki — our one real splurge. Eight courses, two hours, almost no words needed. <span class="zh">吃到第五道的时候，我们都不说话了，只是看着对方笑。</span></p>
+
+    <p>The next morning: tofu for breakfast, which sounds wrong and tasted right. Then a long walk along the Kamogawa. A combini onigiri eaten on the riverbank. The simplest meal of the trip, somehow the most memorable.</p>
+
+    <h2>What nobody tells you</h2>
+
+    <p>Everyone warns you about the crowds. Nobody tells you how easy it is to escape them — just turn away from the famous thing and walk for five minutes. The city opens up immediately.</p>
+
+    <p>We came home with fewer photos than we expected and more to say than we thought we would. That felt like the right ratio. <span class="zh">下次一定要再来，这次慢一点。</span></p>
+
+  </article>
+
+  <div class="back-wrap">
+    <a href="index.html" class="back-link">← Back to MakoLog</a>
+  </div>
+
+  <footer>
+    <span class="footer-logo">MakoLog</span>
+    <span class="footer-copy">Life · Travel · Reflections · Other &nbsp;·&nbsp; © 2025</span>
+  </footer>
+
+</body>
+</html>

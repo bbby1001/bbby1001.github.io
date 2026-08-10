@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MakoLog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100;0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,100;1,9..144,300;1,9..144,400;1,9..144,500&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --life:        #E8621A;
+      --travel:      #6B4226;
+      --reflections: #002FA7;
+      --other:       #C8102E;
+      --black:       #111111;
+      --gray:        #888888;
+      --light:       #F0EDEA;
+      --white:       #FFFFFF;
+    }
+
+    body {
+      font-family: 'Fraunces', serif;
+      background: var(--white);
+      color: var(--black);
+      font-weight: 300;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .zh {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 300;
+    }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      padding: 60px 48px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-bottom: 1px solid #E4E4E4;
+    }
+
+    .masthead-logo {
+      display: block;
+      font-size: clamp(72px, 13vw, 152px);
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      text-align: center;
+      margin-bottom: 32px;
+      color: #111111;
+    }
+
+    .masthead-categories {
+      display: flex;
+      list-style: none;
+      gap: 12px;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .masthead-categories li {
+      flex: 1;
+    }
+
+    .masthead-categories li a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      color: white;
+      transition: opacity 0.2s;
+    }
+    .masthead-categories li a:hover { opacity: 0.78; }
+
+    .masthead-categories li a .zh-tag {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 300;
+      font-size: 13px;
+    }
+
+    .masthead-categories li.life a        { background: var(--life); }
+    .masthead-categories li.travel a      { background: var(--travel); }
+    .masthead-categories li.reflections a { background: var(--reflections); }
+    .masthead-categories li.other a       { background: var(--other); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 82vh;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .hero-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #CFC8C0 0%, #A89F96 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #999;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 52px 64px;
+      background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+      color: var(--white);
+    }
+
+    .hero-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+    .hero-category .zh { font-size: 13px; color: white; }
+    .hero-category::after {
+      content: '';
+      display: block;
+      width: 40px; height: 1px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .hero-title {
+      font-size: clamp(36px, 5.5vw, 78px);
+      font-weight: 300;
+      font-style: normal;
+      line-height: 1.08;
+      max-width: 680px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      opacity: 0.65;
+    }
+
+    /* ── TWO HIGHLIGHTS ── */
+    .highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .highlight-card {
+      padding: 56px 52px;
+      border-right: 1px solid #E4E4E4;
+      border-bottom: 1px solid #E4E4E4;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .highlight-card:last-child { border-right: none; }
+    .highlight-card:hover { background: var(--light); }
+
+    .highlight-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+    .highlight-cat .zh { font-size: 13px; }
+    .highlight-cat::after {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: currentColor;
+    }
+
+    .highlight-title {
+      font-size: clamp(22px, 2.8vw, 34px);
+      font-weight: 400;
+      font-style: normal;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .highlight-excerpt {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #444;
+      margin-bottom: 24px;
+    }
+    .highlight-excerpt .zh { font-size: 15px; color: #555; }
+
+    .highlight-meta {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid #E4E4E4;
+    }
+
+    .about-photo {
+      height: 360px;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #AAA;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-right: 1px solid #E4E4E4;
+    }
+
+    .about-text {
+      padding: 56px 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-eyebrow::after {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--gray);
+    }
+
+    .about-heading {
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 300;
+      font-style: normal;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .about-body {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.85;
+      color: #444;
+    }
+    .about-body .zh { font-size: 15px; color: #555; }
+
+    .about-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--black);
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .about-link:hover { opacity: 0.5; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 32px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #E4E4E4;
+    }
+
+    .footer-logo {
+      font-size: 20px;
+      font-weight: 400;
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+    }
+
+    .c-life        { color: var(--life); }
+    .c-travel      { color: var(--travel); }
+    .c-reflections { color: var(--reflections); }
+    .c-other       { color: var(--other); }
+
+    @media (max-width: 768px) {
+      .masthead { padding: 44px 20px 28px; }
+      .masthead-categories { gap: 8px; flex-wrap: wrap; justify-content: center; }
+      .masthead-categories li a { padding: 10px 16px; font-size: 12px; }
+      .hero-overlay { padding: 32px 24px; }
+      .highlights { grid-template-columns: 1fr; }
+      .highlight-card { border-right: none; padding: 40px 24px; }
+      .about-strip { grid-template-columns: 1fr; }
+      .about-photo { height: 240px; border-right: none; border-bottom: 1px solid #E4E4E4; }
+      .about-text { padding: 40px 24px; }
+      footer { padding: 28px 24px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+
+    <a href="index.html" class="masthead-logo">MakoLog</a>
+
+    <ul class="masthead-categories">
+      <li class="life"><a href="#"><span>Life</span><span class="zh-tag">生活</span></a></li>
+      <li class="travel"><a href="#"><span>Travel</span><span class="zh-tag">旅行</span></a></li>
+      <li class="reflections"><a href="#"><span>Reflections</span><span class="zh-tag">感想</span></a></li>
+      <li class="other"><a href="#"><span>Other</span><span class="zh-tag">其他</span></a></li>
+    </ul>
+
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" onclick="window.location='post.html'">
+    <div class="hero-placeholder">Your hero photo goes here</div>
+    <div class="hero-overlay">
+      <div class="hero-category">Travel <span class="zh">旅行</span></div>
+      <h1 class="hero-title">48 Hours in Kyoto:<br>What Nobody Tells You</h1>
+      <p class="hero-meta">July 2025 · Mako</p>
+    </div>
+  </section>
+
+  <!-- TWO HIGHLIGHTS -->
+  <section class="highlights">
+    <article class="highlight-card" onclick="window.location='post.html'">
+      <div class="highlight-cat c-life">Life <span class="zh">生活</span></div>
+      <h2 class="highlight-title">Morning Routines We Actually Keep</h2>
+      <p class="highlight-excerpt">
+        The habits that stuck, the ones that didn't, and what we learned about ourselves in between.
+        <span class="zh">有些习惯坚持下来了，有些没有——但过程本身教会了我们很多。</span>
+      </p>
+      <p class="highlight-meta">June 2025 · Mako</p>
+    </article>
+
+    <article class="highlight-card" onclick="window.location='post.html'">
+      <div class="highlight-cat c-reflections">Reflections <span class="zh">感想</span></div>
+      <h2 class="highlight-title">On Slowing Down in a City That Never Does</h2>
+      <p class="highlight-excerpt">
+        What it actually feels like to choose rest when everything around you is still running at full speed.
+        <span class="zh">在一个永远不停歇的城市里，选择慢下来，是什么感觉。</span>
+      </p>
+      <p class="highlight-meta">July 2025 · Mako</p>
+    </article>
+  </section>
+
+  <!-- ABOUT STRIP -->
+  <section class="about-strip">
+    <div class="about-photo">Your photo goes here</div>
+    <div class="about-text">
+      <div class="about-eyebrow">About Us</div>
+      <h2 class="about-heading">Two people,<br>one log.</h2>
+      <p class="about-body">
+        MakoLog is a shared journal — life, travel, food, and the quieter things in between.
+        We write in English and Chinese, sometimes in the same sentence.
+        <span class="zh">我们是两个普通人，只是想把生活记录下来。</span>
+      </p>
+      <a href="about.html" class="about-link">Read more →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-logo">MakoLog</span>
+    <span class="footer-copy">Life · Travel · Reflections · Other &nbsp;·&nbsp; © 2025</span>
+  </footer>
+
+</body>
+</html>
